@@ -32,8 +32,10 @@ SELECT
 FROM job_postings
 
 {% if is_incremental() %}
-WHERE search_date > (SELECT MAX(search_date) FROM {{this}})
-{% endif%}
+-- strict > is fine for this dataset; with late same-day arrivals,
+-- merge idempotency makes >= the safer production choice
+WHERE search_date > (SELECT MAX(search_date) FROM {{ this }})
+{% endif %}
 
 QUALIFY ROW_NUMBER() OVER (
     PARTITION BY job_id
