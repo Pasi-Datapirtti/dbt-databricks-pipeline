@@ -52,7 +52,9 @@ print("Done.")
 import json, os, urllib.error, urllib.request
 from urllib.parse import urljoin
 
-SUPPORTER_URL = "https://lukeb.co/dbt-supporter-data"   # short link to the supporter manifest
+# the short link (https://lukeb.co/dbt-supporter-data) doesn't resolve from Databricks compute
+# (DNS failure), so point straight at where it redirects to
+SUPPORTER_URL = "https://storage.googleapis.com/course-dbt/62e7931849424a43e3c7fff4db29964adf77be3b/manifest.json"
 
 new = []
 try:
