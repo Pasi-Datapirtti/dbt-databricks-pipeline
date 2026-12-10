@@ -2,7 +2,7 @@
 
 ![P2 pipeline architecture](img/p2_pipeline.png)
 
-A production dbt pipeline on **Databricks** over 843,097 raw job-posting scrapes, rebuilt nightly by a scheduled job with zero secrets.
+A production dbt pipeline on **Databricks** over 843,097 raw job-posting scrapes, rebuilt monthly by a scheduled job with zero secrets.
 
 - Shapes medallion layers into a tested star schema: 491,140 jobs at a declared grain
 - Tracks a year of salary history with SCD2 snapshots: 504,591 version rows
@@ -53,7 +53,7 @@ And the dbt features doing the work:
 **Databricks** owns the runtime: storage, compute, and the schedule, one platform.
 
 - **Dev and prod as catalogs**: laptop builds land in the `dev` catalog; only the scheduled job writes the same schemas into `prod`
-- **Scheduled Databricks Job** runs the whole pipeline nightly: `load_raw` (the ingest notebook), then `dbt deps` → `dbt debug` → `dbt build`, pulling the repo straight from GitHub
+- **Scheduled Databricks Job** runs the whole pipeline monthly: `load_raw` (the ingest notebook), then `dbt deps` → `dbt debug` → `dbt build`, pulling the repo straight from GitHub
 - **Zero secrets**: the job generates a temporary-credentials profile against the attached warehouse and revokes it after the run. No tokens in the repo, no CI secrets
 
 Any BI tool connects straight to the warehouse: SQL editor, Excel, Power BI, and Tableau all query the `prod` catalog directly.
